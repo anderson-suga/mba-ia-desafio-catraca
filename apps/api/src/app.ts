@@ -11,7 +11,7 @@ import { eventsRoutes } from './modules/events/routes.js';
 
 const webDist = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  '../../../web/dist',
+  '../../web/dist',
 );
 
 export async function buildApp(): Promise<FastifyInstance> {
