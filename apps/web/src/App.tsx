@@ -4,6 +4,7 @@ import { RequireAuth, RequireRole } from './features/auth/guards.js';
 import LoginPage from './pages/LoginPage.js';
 import RegisterPage from './pages/RegisterPage.js';
 import OrganizerHomePage from './pages/OrganizerHomePage.js';
+import EventManagePage from './pages/EventManagePage.js';
 import MyTicketsPage from './pages/MyTicketsPage.js';
 
 function Header() {
@@ -64,10 +65,18 @@ export default function App() {
             }
           />
           <Route
-            path="/organizer/*"
+            path="/organizer"
             element={
               <RequireRole role="organizer">
                 <OrganizerHomePage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/organizer/events/:id"
+            element={
+              <RequireRole role="organizer">
+                <EventManagePage />
               </RequireRole>
             }
           />
