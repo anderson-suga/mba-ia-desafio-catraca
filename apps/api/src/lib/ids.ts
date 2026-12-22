@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 
-const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ2345679';
 
 export const newUserId = (): string => `usr_${randomUUID().replace(/-/g, '').slice(0, 20)}`;
 export const newEventId = (): string => `evt_${randomUUID().replace(/-/g, '').slice(0, 20)}`;
