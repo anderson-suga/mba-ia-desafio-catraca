@@ -1,0 +1,23 @@
+{
+  "name": "catraca",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "up": "node scripts/up.mjs",
+    "down": "node scripts/down.mjs",
+    "gates": "node scripts/gates.mjs",
+    "dev:api": "npm run dev -w @catraca/api",
+    "dev:web": "npm run dev -w @catraca/web",
+    "build": "npm run build -w @catraca/shared && npm run build -w @catraca/web && npm run build -w @catraca/api",
+    "typecheck": "npm run typecheck -w @catraca/shared && npm run typecheck -w @catraca/api && npm run typecheck -w @catraca/web",
+    "test": "npm run test -w @catraca/api"
+  }
+}

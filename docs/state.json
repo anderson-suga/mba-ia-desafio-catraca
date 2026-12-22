@@ -1,0 +1,54 @@
+{
+  "updatedAt": "2026-12-22T00:00:00Z",
+  "features": [
+    {
+      "id": "F01",
+      "slug": "auth-rbac",
+      "wave": 1,
+      "status": "pending",
+      "latestReport": null
+    },
+    {
+      "id": "F02",
+      "slug": "events-management",
+      "wave": 2,
+      "status": "pending",
+      "latestReport": null
+    },
+    {
+      "id": "F03",
+      "slug": "storefront-purchase",
+      "wave": 2,
+      "status": "pending",
+      "latestReport": null
+    },
+    {
+      "id": "F04",
+      "slug": "checkin",
+      "wave": 3,
+      "status": "pending",
+      "latestReport": null
+    },
+    {
+      "id": "F05",
+      "slug": "cancellation",
+      "wave": 3,
+      "status": "pending",
+      "latestReport": null
+    },
+    {
+      "id": "F06",
+      "slug": "event-dashboard",
+      "wave": 3,
+      "status": "pending",
+      "latestReport": null
+    },
+    {
+      "id": "F07",
+      "slug": "partner-api",
+      "wave": 3,
+      "status": "pending",
+      "latestReport": null
+    }
+  ]
+}

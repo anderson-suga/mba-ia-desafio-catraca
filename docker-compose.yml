@@ -1,0 +1,38 @@
+name: catraca
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB -h 127.0.0.1"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DATABASE_URL: postgres://catraca:catraca@postgres:5432/catraca
+      NODE_ENV: production
+      COOKIE_SECURE: "false"
+      PARTNER_API_KEY: catraca-partner-dev-key-2026
+      GATEWAY_FAST_MIN_MS: "2000"
+      GATEWAY_FAST_MAX_MS: "4500"
+      GATEWAY_SLOW_MIN_MS: "30000"
+      GATEWAY_SLOW_MAX_MS: "39000"
+      SESSION_TTL_HOURS: "72"
+
+volumes:
+  pgdata:
