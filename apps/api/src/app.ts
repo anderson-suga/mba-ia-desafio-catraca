@@ -6,6 +6,8 @@ import fastifyStatic from '@fastify/static';
 import { HttpError } from './lib/errors.js';
 import { pool } from './db/pool.js';
 import { config } from './config.js';
+import { authRoutes } from './modules/auth/routes.js';
+import { eventsRoutes } from './modules/events/routes.js';
 
 const webDist = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -58,6 +60,8 @@ export async function buildApp(): Promise<FastifyInstance> {
   });
 
   // Feature routes are registered below.
+  await app.register(authRoutes);
+  await app.register(eventsRoutes);
 
   await app.register(fastifyStatic, {
     root: webDist,

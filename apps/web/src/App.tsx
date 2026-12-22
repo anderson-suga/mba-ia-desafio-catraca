@@ -1,27 +1,74 @@
 import { Link, Route, Routes } from 'react-router-dom';
+import { AuthProvider, useAuth } from './features/auth/AuthContext.js';
+import { RequireAuth, RequireRole } from './features/auth/guards.js';
+import LoginPage from './pages/LoginPage.js';
+import RegisterPage from './pages/RegisterPage.js';
+import OrganizerHomePage from './pages/OrganizerHomePage.js';
+import MyTicketsPage from './pages/MyTicketsPage.js';
+
+function Header() {
+  const { user, loading, logout } = useAuth();
+  return (
+    <header className="site">
+      <div className="container">
+        <Link to="/" className="brand">
+          Catraca
+        </Link>
+        <nav>
+          <Link to="/">Eventos</Link>
+          <Link to="/my-tickets">Meus ingressos</Link>
+          {!loading && !user && (
+            <>
+              <Link to="/login">Entrar</Link>
+              <Link to="/register">Criar conta</Link>
+            </>
+          )}
+          {!loading && user && (
+            <>
+              <span className="muted">{user.name}</span>
+              <button type="button" className="secondary" onClick={() => void logout()}>
+                Sair
+              </button>
+            </>
+          )}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function HomePage() {
+  return (
+    <div className="card">
+      <h1>Catraca</h1>
+      <p className="muted">Vitrine de eventos em breve.</p>
+    </div>
+  );
+}
 
 export default function App() {
   return (
-    <>
-      <header className="site">
-        <div className="container">
-          <Link to="/" className="brand">
-            Catraca
-          </Link>
-          <nav>
-            <Link to="/">Eventos</Link>
-          </nav>
-        </div>
-      </header>
+    <AuthProvider>
+      <Header />
       <main className="container">
         <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
           <Route
-            path="/"
+            path="/my-tickets"
             element={
-              <div className="card">
-                <h1>Catraca</h1>
-                <p className="muted">Vitrine de eventos em breve.</p>
-              </div>
+              <RequireAuth>
+                <MyTicketsPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/organizer/*"
+            element={
+              <RequireRole role="organizer">
+                <OrganizerHomePage />
+              </RequireRole>
             }
           />
           <Route
@@ -34,6 +81,6 @@ export default function App() {
           />
         </Routes>
       </main>
-    </>
+    </AuthProvider>
   );
 }
