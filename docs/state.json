@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T22:00:00Z",
+  "updatedAt": "2026-12-22T22:21:30-03:00",
   "features": [
     {
       "id": "F01",
@@ -48,7 +48,7 @@
       "slug": "partner-api",
       "wave": 3,
       "status": "done",
-      "latestReport": "docs/features/F07-partner-api/evaluations/2026-12-22-eval-01.md"
+      "latestReport": "docs/features/F07-partner-api/evaluations/2026-12-22-eval-02.md"
     }
   ]
 }

@@ -12,7 +12,7 @@ npm run down     # derruba tudo que a subida iniciou
 npm run gates    # typecheck + build + testes automatizados
 ```
 
-Em um clone limpo, `npm run up` deixa o produto acessível com a seed carregada, sem nenhum outro passo. Depois de `npm run down`, subir de novo funciona sem erro, inclusive na seed.
+Em um clone limpo, `npm run up` deixa o produto acessível com a seed carregada, sem nenhum outro passo (não é necessário criar `.env`; o `docker-compose.yml` já define os valores padrão). Depois de `npm run down`, subir de novo funciona sem erro, inclusive na seed. Se quiser limpar os dados locais de teste entre execuções, use `docker compose -p catraca down -v` para remover o volume `pgdata`.
 
 ## Endereços
 
@@ -92,7 +92,7 @@ Os PRs #4–#7 foram implementados ao mesmo tempo em worktrees separados; o prim
 - **Stack:** monorepo `npm workspaces` com Fastify + TypeScript + Zod no backend, React + Vite (SPA) no frontend e PostgreSQL 17. API e bundle estático no mesmo container (`node:24-alpine`), em `http://localhost:3000` — sem CORS e com uma única porta exposta (o banco não publica porta no host). Migrations em SQL numerado e append-only, aplicadas no boot da API.
 - **R07 sob concorrência:** toda compra abre transação `READ COMMITTED`, faz `SELECT ... FROM events WHERE id = $1 FOR UPDATE` e conta `pending + confirmed` antes de inserir o ingresso — serializando as compras do mesmo evento e impedindo overselling. Há teste automatizado com rajada de 30 compras em evento de lotação 5 (exatamente `5 × 202` e `25 × 409`), em duas rodadas, além da verificação manual na validação final.
 - **Resposta assíncrona do gateway:** a compra grava `tickets` (`pending`) e um job em `payment_jobs` com `resolve_at = now() + atraso` e responde imediatamente. Um worker em processo varre a cada 250 ms usando o relógio do Postgres e atualiza o ingresso com `UPDATE ... WHERE status = 'pending'` — barreira que impede resposta tardia de sobrescrever cancelamento. O cancelamento do evento é síncrono na mesma transação (evento → ingressos → fechamento dos jobs) e, portanto, sempre vence o gateway: `confirmed → refunded`, `pending → cancelled`, em milissegundos (bem abaixo de 10 s).
-- **Avaliação isolada:** cada feature foi avaliada por um agente de contexto separado do implementador, contra o contrato da feature, com o produto rodando de verdade (HTTP, SQL, rajadas e corridas de gateway). Cada avaliação gerou um relatório novo e imutável em `docs/features/<ID>-<slug>/evaluations/` (1 commit por relatório); nenhuma reprovação ocorreu — os relatórios mais recentes aprovam 100% dos itens.
+- **Avaliação isolada:** cada feature foi avaliada por um agente de contexto separado do implementador, contra o contrato da feature, com o produto rodando de verdade (HTTP, SQL, rajadas e corridas de gateway). Cada avaliação gerou um relatório novo e imutável em `docs/features/<ID>-<slug>/evaluations/` (1 commit por relatório). Na F02 o `eval-01` aprovou todos os itens do contrato e registrou uma falha intermitente no `tests/smoke.test.ts` (alfabeto do código com `8`), corrigida em `9d00d6d`. Na F07 o `eval-01` aprovou 6/6 e apontou uma melhoria de precedência para JSON malformado sem `X-Api-Key`, corrigida em `71689ab` e revalidada em relatório novo (`2026-12-22-eval-02.md`), mantendo `eval-01.md` intacto. Todos os relatórios mais recentes aprovam 100% dos itens.
 
 ## Estrutura
 
