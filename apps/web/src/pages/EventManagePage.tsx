@@ -42,6 +42,7 @@ export default function EventManagePage() {
   const [formSuccess, setFormSuccess] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [publishBusy, setPublishBusy] = useState(false);
+  const [dashboardVersion, setDashboardVersion] = useState(0);
 
   const applyEvent = useCallback((evt: OrganizerEvent) => {
     setEvent(evt);
@@ -112,6 +113,7 @@ export default function EventManagePage() {
         }),
       );
       setFormSuccess('Evento atualizado.');
+      setDashboardVersion((v) => v + 1);
     } catch (err) {
       if (err instanceof ApiError && err.status === 422) {
         setFormError('Dados inválidos: a data de início deve ser futura.');
@@ -136,6 +138,7 @@ export default function EventManagePage() {
     try {
       applyEvent(await publishMyEvent(id));
       setFormSuccess('Evento publicado.');
+      setDashboardVersion((v) => v + 1);
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
         setFormError('Somente eventos em rascunho podem ser publicados.');
@@ -260,7 +263,7 @@ export default function EventManagePage() {
       </div>
 
       <div className="slot" data-slot="dashboard">
-        <EventDashboardSlot />
+        <EventDashboardSlot key={dashboardVersion} />
       </div>
       <div className="slot" data-slot="checkin">
         <CheckInSlot />
