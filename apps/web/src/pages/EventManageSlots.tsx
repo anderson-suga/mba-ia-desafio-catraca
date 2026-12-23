@@ -4,6 +4,8 @@
  * Keep the wrapper elements and `data-slot` attributes stable.
  */
 
+import { CancelEventPanel } from '../features/cancellation/CancelEventPanel.js';
+
 export function EventDashboardSlot() {
   return null;
 }
@@ -13,5 +15,5 @@ export function CheckInSlot() {
 }
 
 export function CancelEventSlot() {
-  return null;
+  return <CancelEventPanel />;
 }
