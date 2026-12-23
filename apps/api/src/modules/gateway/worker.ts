@@ -93,11 +93,13 @@ async function processDueJobs(): Promise<void> {
         await client.query('COMMIT');
         continue;
       }
+      // R08: gateway approved -> ticket `confirmed`; declined -> `declined`.
+      const nextStatus = job.outcome === 'approved' ? 'confirmed' : 'declined';
       const { rowCount } = await client.query(
         `UPDATE tickets SET status = $1, updated_at = now()
           WHERE id = $2 AND status = 'pending'
           RETURNING id`,
-        [job.outcome, job.ticket_id],
+        [nextStatus, job.ticket_id],
       );
       await client.query(
         `UPDATE payment_jobs

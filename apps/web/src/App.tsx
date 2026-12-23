@@ -3,6 +3,8 @@ import { AuthProvider, useAuth } from './features/auth/AuthContext.js';
 import { RequireAuth, RequireRole } from './features/auth/guards.js';
 import LoginPage from './pages/LoginPage.js';
 import RegisterPage from './pages/RegisterPage.js';
+import HomePage from './pages/HomePage.js';
+import EventDetailPage from './pages/EventDetailPage.js';
 import OrganizerHomePage from './pages/OrganizerHomePage.js';
 import EventManagePage from './pages/EventManagePage.js';
 import MyTicketsPage from './pages/MyTicketsPage.js';
@@ -38,15 +40,6 @@ function Header() {
   );
 }
 
-function HomePage() {
-  return (
-    <div className="card">
-      <h1>Catraca</h1>
-      <p className="muted">Vitrine de eventos em breve.</p>
-    </div>
-  );
-}
-
 export default function App() {
   return (
     <AuthProvider>
@@ -56,6 +49,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/events/:id" element={<EventDetailPage />} />
           <Route
             path="/my-tickets"
             element={
