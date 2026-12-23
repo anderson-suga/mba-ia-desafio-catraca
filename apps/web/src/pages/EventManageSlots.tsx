@@ -1,3 +1,5 @@
+import { CheckInPanel } from '../features/checkin/CheckInPanel.js';
+
 /**
  * Reserved empty slots on the event manage page.
  * F04 (dashboard), F05 (cancellation) and F06 (check-in) replace the internals.
@@ -9,7 +11,7 @@ export function EventDashboardSlot() {
 }
 
 export function CheckInSlot() {
-  return null;
+  return <CheckInPanel />;
 }
 
 export function CancelEventSlot() {
