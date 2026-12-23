@@ -1,11 +1,13 @@
 /**
  * Reserved empty slots on the event manage page.
- * F04 (dashboard), F05 (cancellation) and F06 (check-in) replace the internals.
+ * F04 (check-in), F05 (cancellation) and F06 (dashboard) replace the internals.
  * Keep the wrapper elements and `data-slot` attributes stable.
  */
 
+import { EventDashboardPanel } from '../features/dashboard/EventDashboardPanel.js';
+
 export function EventDashboardSlot() {
-  return null;
+  return <EventDashboardPanel />;
 }
 
 export function CheckInSlot() {
