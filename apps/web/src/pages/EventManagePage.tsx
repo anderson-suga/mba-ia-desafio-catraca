@@ -269,7 +269,7 @@ export default function EventManagePage() {
         <CheckInSlot />
       </div>
       <div className="slot" data-slot="cancel">
-        <CancelEventSlot />
+        <CancelEventSlot key={event.status} />
       </div>
     </>
   );
