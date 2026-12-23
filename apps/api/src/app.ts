@@ -11,6 +11,7 @@ import { eventsRoutes } from './modules/events/routes.js';
 import { storefrontRoutes } from './modules/storefront/routes.js';
 import { partnerRoutes } from './modules/partner/routes.js';
 import { dashboardRoutes } from './modules/dashboard/routes.js';
+import { checkinRoutes } from './modules/checkin/routes.js';
 
 const webDist = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -68,6 +69,7 @@ export async function buildApp(): Promise<FastifyInstance> {
   await app.register(storefrontRoutes);
   await app.register(partnerRoutes);
   await app.register(dashboardRoutes);
+  await app.register(checkinRoutes);
 
   await app.register(fastifyStatic, {
     root: webDist,
