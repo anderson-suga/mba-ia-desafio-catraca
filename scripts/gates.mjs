@@ -3,9 +3,11 @@ import { spawnSync } from 'node:child_process';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { randomInt } from 'node:crypto';
 
-const TEST_PROJECT = 'catraca-test';
-const TEST_PORT = 55432;
+// Unique per run so concurrent gate executions do not collide.
+const TEST_PROJECT = `catraca-test-${process.pid}-${randomInt(1000, 9999)}`;
+const TEST_PORT = 55000 + randomInt(0, 999);
 const TEST_DB_URL = `postgres://catraca:catraca@127.0.0.1:${TEST_PORT}/catraca_test`;
 
 function run(cmd, args, opts = {}) {
