@@ -215,6 +215,19 @@ describe('CT-F07-03 POST purchases error order', () => {
     expect(res.json()).toEqual({ error: 'invalid_request' });
   });
 
+  it('returns 401 before body parsing when the api key is missing or wrong', async () => {
+    const raw = '{"buyerEmail": "ana@example.com", "cardNumber": ';
+    for (const key of [null, WRONG_KEY]) {
+      const res = await partnerPost('/api/partner/events/evt_any/purchases', undefined, {
+        key,
+        raw,
+        contentType: 'application/json',
+      });
+      expect(res.statusCode, `key=${key}`).toBe(401);
+      expect(res.json()).toEqual({ error: 'unauthorized' });
+    }
+  });
+
   it('returns 404 event_not_available for nonexistent, draft and cancelled events', async () => {
     const organizerId = await seededOrganizerId();
     const draftId = await createPublishedEvent(organizerId, { capacity: 5, status: 'draft' });

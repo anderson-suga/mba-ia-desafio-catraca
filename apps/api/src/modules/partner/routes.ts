@@ -80,7 +80,7 @@ export async function partnerRoutes(app: FastifyInstance): Promise<void> {
   );
 
   // Published events only (R02), with R05 seat availability.
-  app.get('/api/partner/events', { preHandler: requirePartnerApiKey }, async () => {
+  app.get('/api/partner/events', { onRequest: requirePartnerApiKey }, async () => {
     const { rows } = await pool.query<{
       id: string;
       name: string;
@@ -110,7 +110,7 @@ export async function partnerRoutes(app: FastifyInstance): Promise<void> {
   // event_not_available -> 409 sold_out -> 202 pending.
   app.post(
     '/api/partner/events/:eventId/purchases',
-    { preHandler: requirePartnerApiKey },
+    { onRequest: requirePartnerApiKey },
     async (req, reply): Promise<CreateTicketPurchaseResult> => {
       // Body first: 422 must beat 404/409 even for unknown or sold-out events.
       const parsed = purchaseBodySchema.safeParse(req.body);
@@ -131,7 +131,7 @@ export async function partnerRoutes(app: FastifyInstance): Promise<void> {
   // Cross-channel lookup (web or partner) — never filter by channel.
   app.get(
     '/api/partner/tickets/:ticketId',
-    { preHandler: requirePartnerApiKey },
+    { onRequest: requirePartnerApiKey },
     async (req): Promise<PartnerTicketDto> => {
       const { rows } = await pool.query<{
         id: string;
