@@ -7,6 +7,7 @@ import { CheckInPanel } from '../features/checkin/CheckInPanel.js';
  */
 
 import { EventDashboardPanel } from '../features/dashboard/EventDashboardPanel.js';
+import { CancelEventPanel } from '../features/cancellation/CancelEventPanel.js';
 
 export function EventDashboardSlot() {
   return <EventDashboardPanel />;
@@ -17,5 +18,5 @@ export function CheckInSlot() {
 }
 
 export function CancelEventSlot() {
-  return null;
+  return <CancelEventPanel />;
 }
