@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { writeFileSync, mkdtempSync } from 'node:fs';
+import { writeFileSync, mkdtempSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { randomInt } from 'node:crypto';
@@ -41,6 +41,12 @@ function waitForPostgres() {
   }
   return false;
 }
+
+console.log('[gates] 0/4 preparando dependências');
+if (!existsSync(path.resolve(process.cwd(), 'node_modules'))) {
+  run('npm', ['install']);
+}
+run('npm', ['run', 'build', '-w', '@catraca/shared']);
 
 console.log('[gates] 1/4 typecheck');
 run('npm', ['run', 'typecheck']);
