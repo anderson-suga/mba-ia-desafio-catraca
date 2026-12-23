@@ -19,6 +19,7 @@ function Header() {
         </Link>
         <nav>
           <Link to="/">Eventos</Link>
+          {user?.role === 'organizer' && <Link to="/organizer">Área do organizador</Link>}
           <Link to="/my-tickets">Meus ingressos</Link>
           {!loading && !user && (
             <>

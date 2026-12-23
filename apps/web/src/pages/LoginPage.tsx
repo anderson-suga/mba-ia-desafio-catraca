@@ -12,18 +12,23 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const requestedFrom = (location.state as { from?: string } | null)?.from;
+
   useEffect(() => {
-    if (!loading && user) navigate('/', { replace: true });
-  }, [loading, user, navigate]);
+    if (!loading && user) {
+      const fallback = user.role === 'organizer' ? '/organizer' : '/';
+      navigate(requestedFrom ?? fallback, { replace: true });
+    }
+  }, [loading, user, navigate, requestedFrom]);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setBusy(true);
     setError(null);
     try {
-      await login(email, password);
-      const from = (location.state as { from?: string } | null)?.from ?? '/';
-      navigate(from, { replace: true });
+      const logged = await login(email, password);
+      const fallback = logged.role === 'organizer' ? '/organizer' : '/';
+      navigate(requestedFrom ?? fallback, { replace: true });
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         setError('E-mail ou senha inválidos.');
