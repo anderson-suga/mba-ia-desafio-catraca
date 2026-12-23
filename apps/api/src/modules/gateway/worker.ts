@@ -64,30 +64,25 @@ async function processDueJobs(): Promise<void> {
     try {
       await client.query('BEGIN');
       // Global lock order: events -> tickets -> payment_jobs
-      await client.query('SELECT id FROM events WHERE id = $1 FOR UPDATE', [job.event_id]);
-      const { rows: locked } = await client.query<{
-        id: string;
-        processed_at: string | null;
-      }>(
-        `SELECT id, processed_at FROM payment_jobs
-          WHERE id = $1 AND processed_at IS NULL
-          FOR UPDATE SKIP LOCKED`,
+      const { rows: eventRows } = await client.query<{ status: string }>(
+        'SELECT status FROM events WHERE id = $1 FOR UPDATE',
+        [job.event_id],
+      );
+      // Plain read (no row lock): `events` FOR UPDATE already serializes per event.
+      const { rows: jobRows } = await client.query<{ processed_at: string | null }>(
+        'SELECT processed_at FROM payment_jobs WHERE id = $1',
         [job.id],
       );
-      if (locked.length === 0) {
+      if (jobRows.length === 0 || jobRows[0].processed_at !== null) {
         await client.query('COMMIT');
         continue;
       }
-      const { rows: eventRows } = await client.query<{ status: string }>(
-        'SELECT status FROM events WHERE id = $1',
-        [job.event_id],
-      );
       const eventStatus = eventRows[0]?.status;
       if (eventStatus !== 'published') {
         await client.query(
           `UPDATE payment_jobs
               SET processed_at = now(), resolution = 'skipped_event_cancelled'
-            WHERE id = $1`,
+            WHERE id = $1 AND processed_at IS NULL`,
           [job.id],
         );
         await client.query('COMMIT');
@@ -101,12 +96,16 @@ async function processDueJobs(): Promise<void> {
           RETURNING id`,
         [nextStatus, job.ticket_id],
       );
-      await client.query(
+      const { rowCount: jobUpdated } = await client.query(
         `UPDATE payment_jobs
             SET processed_at = now(), resolution = $2
-          WHERE id = $1`,
+          WHERE id = $1 AND processed_at IS NULL`,
         [job.id, rowCount ? job.outcome : 'skipped_not_pending'],
       );
+      if (!jobUpdated) {
+        await client.query('ROLLBACK');
+        continue;
+      }
       await client.query('COMMIT');
     } catch (err) {
       try {
