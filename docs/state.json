@@ -1,54 +1,54 @@
 {
-  "updatedAt": "2026-12-22T00:00:00Z",
+  "updatedAt": "2026-12-22T22:00:00Z",
   "features": [
     {
       "id": "F01",
       "slug": "auth-rbac",
       "wave": 1,
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "docs/features/F01-auth-rbac/evaluations/2026-12-22-eval-01.md"
     },
     {
       "id": "F02",
       "slug": "events-management",
       "wave": 2,
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "docs/features/F02-events-management/evaluations/2026-12-22-eval-01.md"
     },
     {
       "id": "F03",
       "slug": "storefront-purchase",
       "wave": 2,
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "docs/features/F03-storefront-purchase/evaluations/2026-12-22-eval-01.md"
     },
     {
       "id": "F04",
       "slug": "checkin",
       "wave": 3,
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "docs/features/F04-checkin/evaluations/2026-12-22-eval-01.md"
     },
     {
       "id": "F05",
       "slug": "cancellation",
       "wave": 3,
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "docs/features/F05-cancellation/evaluations/2026-12-22-eval-01.md"
     },
     {
       "id": "F06",
       "slug": "event-dashboard",
       "wave": 3,
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "docs/features/F06-event-dashboard/evaluations/2026-12-22-eval-01.md"
     },
     {
       "id": "F07",
       "slug": "partner-api",
       "wave": 3,
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "docs/features/F07-partner-api/evaluations/2026-12-22-eval-01.md"
     }
   ]
 }
